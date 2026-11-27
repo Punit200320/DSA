@@ -1,0 +1,125 @@
+class Solution {
+    public void moveZeroes(int[] nums) {
+    int n = nums.length - 1;
+    int r = 0;
+    int l =  0;
+    while(r < n ){
+     if(0 != nums[r]){
+        int t = nums[r];
+        nums[r] = nums[l];
+        nums[l] = t;
+        l++;
+     }
+     r++;
+    }
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//  int r = 0;
+//         int n = nums.length - 1;
+//         int l = n;
+//       while(r < l){
+//         if(nums[l] == 0){
+//         l--;
+//         }
+//         else if(nums[r] != 0){
+//             r++;
+//         }
+//         else if(nums[r] == 0){
+//             int temp = nums[r];
+//             nums[r] = nums[l];
+//             nums[l] = temp;
+//             r++;
+//             l--;
+//         }
+//       }
+//       if(nums[n] == 0){
+//       for(int i = 1; i < nums.length; i++){
+//         if(nums[i] != 0){
+//             int temp;
+//             if(nums[i -1] > nums[i]){
+//                 temp = nums[i];
+//                 nums[i] = nums[i -1];
+//                 nums[i - 1] = temp;
+//             }
+//         }
+//       }
+//       }
+//     }
