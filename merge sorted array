@@ -1,0 +1,41 @@
+class Solution {
+    public static ArrayList<Integer> findUnion(int a[], int b[]) {
+        // code here
+        ArrayList<Integer> merge = new ArrayList<>();
+        int n = a.length;
+        int m = b.length;
+        int i = 0, j= 0;
+        while(i < n && j <m){
+            int val;
+            if(a[i] == b[j]){
+                val = a[i];
+                i++;
+                j++;
+            }
+            else if(a[i] < b[j]){
+                val =a[i];
+                i++;
+            }else{
+                val = b[j];
+                j++;
+            }
+            if(merge.isEmpty() ||merge.get(merge.size() -1 ) != val){
+                merge.add(val);
+            }
+        }
+        while(i < n){
+            if(merge.isEmpty() || merge.get(merge.size() - 1) != a[i]){
+            merge.add(a[i]);
+            
+             }
+             i++;
+            }
+        while(j < m){
+             if(merge.isEmpty() || merge.get(merge.size() - 1) != b[j]){
+            merge.add(b[j]);
+             }
+             j++;
+        }
+        return merge;
+    }
+}
