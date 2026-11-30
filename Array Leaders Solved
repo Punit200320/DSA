@@ -1,0 +1,16 @@
+class Solution {
+    static ArrayList<Integer> leaders(int arr[]) {
+       int n = arr.length;
+       int maxval = arr[n - 1];
+       ArrayList<Integer> arr1 = new ArrayList<>();
+       arr1.add(arr[n -1]);
+       for(int i = n- 2; i >= 0; i--){
+          if(maxval < arr[i]){
+              maxval = arr[i];
+              arr1.add(maxval);
+          }
+       }
+       Collections.reverse(arr1);
+       return arr1;
+    }
+}
