@@ -1,0 +1,150 @@
+class Solution {
+    public int findDuplicate(int[] nums) {
+    int slow = nums[0];
+    int fast = nums[0];
+
+    do{
+        slow = nums[slow];
+        fast = nums[nums[fast]];
+    
+    }while(slow != fast);
+    slow = nums[0];
+    while(slow != fast){
+        slow = nums[slow];
+        fast = nums[fast];
+    }
+    return slow;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // int slow = nums[0];
+        // int fast = nums[0];
+        //  do{
+        //     slow = nums[slow];
+        //     fast = nums[nums[fast]];
+        //  }while(slow != fast);
+        //  fast = nums[0];
+        //  while( slow != fast){
+        //     slow = nums[slow];
+        //     fast = nums[fast];
+        //  }
+        //  System.gc();
+        // int i =0;
+        // int n = nums.length;
+        // while(i < n){
+        //     int correct  = nums[i];
+        //     if(nums[correct] != nums[i] && nums[i] < n){
+        //         int temp = nums[i];
+        //         nums[i] = nums[correct];
+        //         nums[correct] =temp;
+        //     }else if(nums[correct] == nums[i]){
+        //         System.gc();
+        //         return nums[i];
+        //     }else{
+        //         i++;
+        //     }
+        // }
+        //  return -1;
