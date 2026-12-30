@@ -1,0 +1,45 @@
+class Solution {
+    public List<Integer> majorityElement(int[] nums) {
+    int n = nums.length;
+    ArrayList<Integer> arr = new ArrayList<>();
+    if(n <= 2){
+    ArrayList<Integer> list = new ArrayList<>(); 
+    for(int num : nums){
+    if(!list.contains(num)){
+    list.add(num);
+    }
+    }
+     return list;  
+    }
+    int cand = 0, count = 0;
+    int cand2 = 1, count2 = 0;
+
+    for(int num : nums){
+     if(count == 0 && num != cand2){
+        cand = num;
+     }
+     else if(count2 == 0 && num != cand){
+        cand2 = num;
+     }
+      count += (cand == num) ? 1 :  (cand2 == num) ? 0 :-1;
+      count2 += (cand2 == num) ? 1 :  (cand == num)?0 : -1;
+    }
+    count = 0;
+    count2 = 0;
+    for(int num : nums){
+        if(num == cand ){
+            count++;
+        }
+        else if(num == cand2){
+            count2++;
+        }
+    }
+    if(count > n/3){
+        arr.add(cand);
+    }
+    if(count2 > n/3){
+        arr.add(cand2);
+    }
+    return arr;
+    }
+}
